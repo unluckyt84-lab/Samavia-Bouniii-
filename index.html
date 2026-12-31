@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little New Year Surprise ❤️</title>
+<style>
+:root{--pink:#ff4f91;--gold:#ffd36a;--bg:#17051f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:#fff;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 20%,#5b174e 0,#270b35 42%,#100518 100%);min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer}.stars{position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffd36a 1px,transparent 1.5px);background-size:83px 83px,137px 137px;background-position:0 0,35px 55px;animation:drift 35s linear infinite}
+@keyframes drift{to{background-position:300px 500px,-250px 350px}}
+.wrap{position:relative;z-index:1;width:min(760px,92%);margin:auto;text-align:center;padding:34px 0 70px}
+.brand{color:var(--gold);font-size:clamp(2.4rem,9vw,4.6rem);font-weight:bold;text-shadow:0 0 22px #ffb94c55;margin:15px 0 4px}
+.sub{color:#f6cfe8;margin:0 0 30px;font-family:Arial,sans-serif}
+.panel{background:#ffffff0c;border:1px solid #ffca8055;border-radius:24px;padding:25px 20px;margin:18px auto;box-shadow:0 15px 50px #0005;backdrop-filter:blur(8px)}
+h2{color:var(--gold);font-size:clamp(1.5rem,5vw,2.2rem);margin:8px 0 16px}
+p{line-height:1.7}.hidden{display:none!important}
+input{width:170px;padding:13px;border-radius:30px;border:1px solid #ffb9d5;background:#260b2d;color:white;text-align:center;font-size:1.2rem;letter-spacing:8px}
+.btn{border:0;border-radius:30px;padding:12px 24px;color:#351027;background:linear-gradient(100deg,#ffd36a,#ff8eb7);font-weight:bold;box-shadow:0 5px 20px #ff4f9140;margin:8px}
+.error{color:#ff9abf;min-height:22px;font:14px Arial}
+.heart{font-size:70px;animation:beat 1.2s infinite;filter:drop-shadow(0 0 18px #ff4f91)}
+@keyframes beat{50%{transform:scale(1.14)}}
+.count{font:700 clamp(2.5rem,12vw,5rem) Arial;color:#fff;text-shadow:0 0 25px var(--pink)}
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin-top:18px}
+.gift{background:#ffffff0d;border:1px solid #ffb7d455;border-radius:18px;padding:18px 10px;transition:.25s}
+.gift:hover{transform:translateY(-5px);background:#ff4f9122}.gift .emoji{font-size:48px;display:block}.gift strong{display:block;color:var(--gold);margin:8px}
+.reveal{margin-top:15px;color:#ffe2f0;min-height:45px}
+.wishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;text-align:left}
+.wish{padding:15px;border-radius:15px;background:#ffb4d011;border:1px solid #ffb4d433}
+.letter{font-family:Arial,sans-serif;text-align:left;white-space:pre-line;line-height:1.9;color:#ffe8f3}
+footer{color:#d8a9ca;font:13px Arial;margin-top:35px}
+.confetti{position:fixed;top:-20px;z-index:5;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:480px){.panel{padding:20px 14px}.wrap{padding-top:20px}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main class="wrap">
+  <div class="brand">A Little Magic ✨</div>
+  <p class="sub">A New Year surprise made with love, just for you</p>
+
+  <section class="panel" id="lock">
+    <div class="heart">💗</div>
+    <h2>Hey, My Love!</h2>
+    <p>Enter our secret code to unlock your surprise 🎁</p>
+    <input id="code" type="text" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Enter secret code" aria-label="Secret code">
+    <br><button class="btn" onclick="unlock()">Unlock my surprise ❤️</button>
+    <div class="error" id="error"></div>
+    <small style="color:#d9a9ca">Hint: a special date that belongs to us 😉</small>
+  </section>
+
+  <div id="surprise" class="hidden">
+    <section class="panel">
+      <div class="heart">❤️</div>
+      <h2>Happy New Year, <span class="her">My Love</span>!</h2>
+      <p>Another year, another thousand reasons to love you. I hope this year brings you the happiness you deserve.</p>
+      <div class="count" id="count">3</div>
+      <p>Get ready for your little surprises…</p>
+    </section>
+
+    <section class="panel">
+      <h2>🎁 Open Your Little Gifts 🎁</h2>
+      <p>Each box has a tiny piece of my heart.</p>
+      <div class="gifts">
+        <button class="gift" onclick="openGift(0)"><span class="emoji">🎁</span><strong>Gift 1</strong><small>Tap to open</small></button>
+        <button class="gift" onclick="openGift(1)"><span class="emoji">💌</span><strong>Gift 2</strong><small>Tap to open</small></button>
+        <button class="gift" onclick="openGift(2)"><span class="emoji">🌹</span><strong>Gift 3</strong><small>Tap to open</small></button>
+        <button class="gift" onclick="openGift(3)"><span class="emoji">💍</span><strong>Gift 4</strong><small>Tap to open</small></button>
+      </div>
+      <div class="reveal" id="giftText">Choose a gift, sweetheart 💕</div>
+    </section>
+
+    <section class="panel">
+      <h2>Wishes for You 🌙</h2>
+      <div class="wishes">
+        <div class="wish">✨ May every day bring you a new reason to smile.</div>
+        <div class="wish">🌷 May your dreams find their way into reality.</div>
+        <div class="wish">🦋 May your heart always feel safe, loved and peaceful.</div>
+        <div class="wish">🌟 May success and beautiful surprises follow you.</div>
+        <div class="wish">💗 May we make more unforgettable memories together.</div>
+        <div class="wish">🥂 May this year be softer, brighter and kinder to you.</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>A Letter From My Heart 💌</h2>
+      <div class="letter" id="letter"></div>
+      <p style="text-align:right;color:var(--gold)">Forever yours ❤️</p>
+    </section>
+    <button class="btn" onclick="celebrate()">One more surprise! 🎆</button>
+  </div>
+  <footer>Made with endless love · Happy New Year ❤️</footer>
+</main>
+<script>
+// PERSONALIZE THESE SETTINGS:
+const HER_NAME = "Samavia";
+const SECRET_CODE = "from your husbnd"; // Change this to your special 4-digit code.
+const YOUR_NAME = "TAYYAB";
+const LETTER = `My dearest ${HER_NAME},\n\nAs this new year begins, I just want you to know how special you are to me. Your smile makes ordinary days beautiful, and your presence makes my world warmer.\n\nI cannot promise that every day will be perfect, but I promise to keep choosing kindness, understanding and love. I hope you achieve everything your heart wishes for. May this year give you countless reasons to smile.\n\nThank you for being you. Here's to more laughter, sweet moments and memories together.\n\nI love you. Happy New Year! ❤️\n\n${YOUR_NAME}`;
+document.querySelectorAll(".her").forEach(el=>el.textContent=HER_NAME);
+function unlock(){
+ const entered=document.getElementById("code").value;
+ if(entered===SECRET_CODE){
+  document.getElementById("lock").classList.add("hidden");
+  document.getElementById("surprise").classList.remove("hidden");
+  document.getElementById("letter").textContent=LETTER;
+  countdown(); celebrate();
+ }else document.getElementById("error").textContent="Oops! That's not our secret code. Try again, love 💗";
+}
+document.getElementById("code").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
+const gifts=[
+ "Your first gift: a lifetime supply of hugs, whenever you need them. 🤗",
+ "Your second gift: a little reminder that you are loved more than words can say. 💌",
+ "Your third gift: a thousand roses for the person who makes my world bloom. 🌹",
+ "Your fourth gift: my promise to keep making beautiful memories with you. 💍"
+];
+function openGift(i){document.getElementById("giftText").textContent=gifts[i];confetti(35)}
+function countdown(){let n=3;const el=document.getElementById("count");const t=setInterval(()=>{n--;el.textContent=n>0?n:"🎉";if(n<=0)clearInterval(t)},850)}
+function confetti(amount=70){
+ const symbols=["💖","✨","🌸","🎊","💕","⭐"];
+ for(let i=0;i<amount;i++){const s=document.createElement("span");s.className="confetti";s.textContent=symbols[Math.floor(Math.random()*symbols.length)];s.style.left=Math.random()*100+"vw";s.style.animationDuration=(3+Math.random()*4)+"s";s.style.fontSize=(14+Math.random()*18)+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),7500)}
+}
+function celebrate(){confetti(100)}
+</script>
+</body>
+</html>
